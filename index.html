@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="uz-Cyrl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Маърифат соати</title>
+<meta name="claude:search" content="A one-page learning site in Uzbek Cyrillic: a lecture video on preventing violence against women that cannot be skipped forward, followed by three multiple-choice questions shown one at a time with a single try each. Questions unlock only after the whole video is watched; all three must be right to pass and get a thank-you card with date, time and a participation number, otherwise the viewer rewatches the video and tries again. Purple and white, like a training portal or video quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;500;600&display=swap&subset=cyrillic-ext" rel="stylesheet">
+<style>
+/* VOICE  occasion, calm and formal: a staff training hour
+   IDEA   a training portal certificate desk: watch, answer, receive a signed slip
+   PICTURE the lecture video itself, large, in a framed player with its own controls
+   COLOUR deep plum band #3a1247, brand purple #672678, lilac #a968b8, white ground; green/red only for answers
+   TYPE   Montserrat 800 titles + Inter text
+   LAYOUT plum band with title, video overlapping its lower edge; questions then certificate below; one column on phones */
+:root{color-scheme:light dark;--bg:light-dark(#fbf9fd,#150f19);--ink:light-dark(#2a2230,#f1eaf5);--mut:light-dark(#6c6074,#b9a9c3);--card:light-dark(#ffffff,#211828);--line:light-dark(#e6d7ea,#3a2c44);--plum:#3a1247;--pur:light-dark(#672678,#c08ad0);--lil:#a968b8;--tint:light-dark(#f5ecf9,#2a1d33);--ok:light-dark(#1d7a46,#5fd08f);--okbg:light-dark(#e6f6ec,#173326);--no:light-dark(#b3261e,#ff8a80);--nobg:light-dark(#fdecea,#3a1a1a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 Inter,"Segoe UI",Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;letter-spacing:-.01em;margin:0}
+.wrap{max-width:1100px;margin:0 auto;padding-inline:max(16px,4vw)}
+button{font:inherit;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--lil);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.top{background:var(--plum);color:#fff;padding:clamp(28px,5vw,56px) 0 clamp(150px,22vw,250px)}
+.org{color:#e3cdec;font-size:15px;font-weight:500;margin:0 0 14px;max-width:60ch}
+.top h1{font-size:clamp(28px,4.4vw,46px);line-height:1.08;text-wrap:balance;max-width:22ch}
+.lead{color:#e3cdec;margin:16px 0 0;max-width:62ch;font-size:17px}
+</style>
+<header class="top">
+  <div class="wrap">
+    <p class="org">Инновацион ривожланиш агентлиги ҳузуридаги Илмий-техник ахборот маркази · Маърифат соати</p>
+    <h1>Хотин-қизларга нисбатан зўравонликка қарши бирлашайлик!</h1>
+    <p class="lead">Видеони охиригача кўринг. Шундан сўнг 3 та савол очилади. Учала саволга ҳам тўғри жавоб берсангиз, синовдан ўтган ҳисобланасиз ва иштирокингиз тасдиқланади.</p>
+  </div>
+</header>
+
+<style>
+.player{margin-top:clamp(-230px,-20vw,-130px);background:#000;border-radius:18px;overflow:hidden;box-shadow:0 18px 40px -18px rgba(58,18,71,.55);position:relative}
+.player video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.big{position:absolute;inset:0;bottom:64px;display:grid;place-items:center;background:transparent;border:0;cursor:pointer}
+.big span{width:84px;height:84px;border-radius:50%;background:rgba(103,38,120,.92);display:grid;place-items:center;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+.big svg{width:34px;height:34px;margin-left:5px;fill:#fff}
+.big[hidden]{display:none}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 14px;background:#1d0f24;color:#fff}
+.ib{width:44px;height:44px;flex:none;border:0;border-radius:10px;background:transparent;display:grid;place-items:center;cursor:pointer}
+.ib:hover{background:rgba(255,255,255,.1)}
+.ib svg{width:22px;height:22px;fill:#fff}
+.track{flex:1;height:44px;display:flex;align-items:center;cursor:pointer;touch-action:none}
+.rail{position:relative;width:100%;height:8px;border-radius:4px;background:rgba(255,255,255,.18)}
+.seen,.now{position:absolute;inset:0 auto 0 0;border-radius:4px}
+.seen{background:rgba(169,104,184,.45)}
+.now{background:#c992da}
+.time{font-variant-numeric:tabular-nums;font-size:14px;white-space:nowrap;color:#e3cdec}
+.player:fullscreen{display:flex;flex-direction:column;justify-content:center;border-radius:0}
+.player:fullscreen video{flex:1;min-height:0;aspect-ratio:auto;object-fit:contain}
+.note{color:var(--mut);font-size:14px;margin:10px 2px 0}
+.adm{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0 0;padding:10px 12px;border-radius:12px;background:var(--tint);border:1px dashed var(--lil);font-size:14px}
+.adm b{color:var(--pur);margin-right:auto}
+.adm button,.dlg button{min-height:40px;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600}
+.adm button.p,.dlg button.p{background:var(--pur);color:var(--card);border-color:var(--pur)}
+.dlg{position:fixed;inset:0;background:rgba(20,8,26,.55);display:grid;place-items:center;padding:16px;z-index:50}
+.dlg form{background:var(--card);color:var(--ink);border-radius:16px;padding:22px;width:min(380px,100%);display:grid;gap:12px}
+.dlg input{font:inherit;font-size:16px;min-height:44px;padding:0 12px;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink)}
+.dlg .err{color:var(--no);font-size:14px;margin:0}
+.dlg .row{display:flex;gap:8px;justify-content:flex-end}
+@media(max-width:600px){.player{border-radius:12px}.bar{gap:4px;padding:6px 8px}.time{font-size:13px}.ib{width:40px}.big span{width:64px;height:64px}}
+</style>
+<main class="wrap">
+  <section class="player" id="player" aria-label="Видео">
+    <video id="vid" src="video.mp4" poster="poster.jpg" preload="metadata" playsinline disablepictureinpicture controlslist="nodownload noplaybackrate noremoteplayback"></video>
+    <button class="big" id="big" aria-label="Ижро этиш"><span><svg viewBox="0 0 24 24"><path d="M6 4l14 8-14 8z"/></svg></span></button>
+    <div class="bar">
+      <button class="ib" id="play" aria-label="Ижро этиш"><svg viewBox="0 0 24 24" id="pi"><path d="M6 4l14 8-14 8z"/></svg></button>
+      <button class="ib" id="back" aria-label="10 сония орқага" title="10 сония орқага"><svg viewBox="0 0 24 24"><path d="M12 5V2L7 6l5 4V7a6 6 0 1 1-6 6H4a8 8 0 1 0 8-8z"/><text x="12" y="16.5" font-size="7" text-anchor="middle" fill="#fff" font-family="Arial" font-weight="700">10</text></svg></button>
+      <div class="track" id="track" title="Кўрилган қисмга қайтиш мумкин"><div class="rail"><div class="seen" id="seen"></div><div class="now" id="now"></div></div></div>
+      <span class="time" id="time">00:00 / 00:00</span>
+      <button class="ib" id="mute" aria-label="Овоз"><svg viewBox="0 0 24 24" id="mi"><path d="M4 9v6h4l5 4V5L8 9zM16 8a5 5 0 0 1 0 8M18.5 5.5a8.5 8.5 0 0 1 0 13" stroke="#fff" stroke-width="2" fill="none"/><path d="M4 9v6h4l5 4V5L8 9z"/></svg></button>
+      <button class="ib" id="fs" aria-label="Тўлиқ экран"><svg viewBox="0 0 24 24"><path d="M4 9V4h5v2H6v3zm10-5h6v5h-2V6h-4zM6 15v3h3v2H4v-5zm12 0h2v5h-5v-2h3z"/></svg></button>
+    </div>
+  </section>
+  <p class="note">Видеони олдинга суриб бўлмайди, лекин кўрилган қисмга қайтиб, қайта кўриш мумкин. Тўхтаган жойингиз шу браузерда сақланади.</p>
+  <div class="adm" id="adm" hidden><b>Админ режими</b><button class="p" id="aEnd">Видеони охирига ўтказиш</button><button id="aReset">Натижани тозалаш</button><button id="aOut">Чиқиш</button></div>
+</main>
+<div class="dlg" id="dlg" hidden><form id="dlgf"><b>Админ кириши</b><input type="password" id="apw" autocomplete="current-password" placeholder="Парол"><p class="err" id="aerr" hidden>Парол нотўғри.</p><div class="row"><button type="button" id="acancel">Бекор қилиш</button><button class="p" type="submit">Кириш</button></div></form></div>
+
+<style>
+.qs{padding-block:clamp(32px,5vw,56px) clamp(40px,6vw,72px)}
+.qs h2{font-size:clamp(24px,3vw,32px);line-height:1.15;margin-bottom:6px}
+.sub{color:var(--mut);margin:0 0 22px}
+.lock{display:grid;grid-template-columns:auto 1fr;gap:18px;align-items:center;background:var(--tint);border:1px solid var(--line);border-radius:18px;padding:22px}
+.lock svg{width:54px;height:54px}
+.lock b{display:block;font-size:18px;font-family:Montserrat,Arial,sans-serif}
+.meter{height:10px;border-radius:5px;background:var(--line);margin-top:12px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--pur);border-radius:5px;transition:width .4s}
+.q{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,28px);margin-bottom:18px}
+.q h3{font-size:clamp(18px,2.2vw,21px);line-height:1.3;margin-bottom:16px;display:flex;gap:12px}
+.num{flex:none;width:34px;height:34px;border-radius:50%;background:var(--pur);color:var(--card);display:grid;place-items:center;font-size:16px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{display:flex;align-items:center;gap:12px;text-align:left;min-height:56px;padding:10px 14px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);cursor:pointer;font-size:16px}
+.opt:hover:not(:disabled){border-color:var(--lil);background:var(--tint)}
+.opt .l{flex:none;width:30px;height:30px;border-radius:8px;background:var(--tint);color:var(--pur);display:grid;place-items:center;font-weight:700;font-family:Montserrat,Arial,sans-serif}
+.opt:disabled{cursor:default}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.ok .l{background:var(--ok);color:var(--card)}
+.opt.no{border-color:var(--no);background:var(--nobg)}
+.opt.no .l{background:var(--no);color:var(--card)}
+.fb{margin:12px 0 0;font-weight:600}
+.fb.ok{color:var(--ok)}.fb.no{color:var(--no)}
+.steps{display:flex;align-items:center;gap:8px;margin:0 0 14px;color:var(--mut);font-size:14px;font-weight:600}
+.steps i{width:34px;height:6px;border-radius:3px;background:var(--line)}
+.steps i.cur{background:var(--lil)}.steps i.past{background:var(--pur)}
+.steps span{margin-left:6px}
+.fail{display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:start;background:var(--card);border:1.5px solid var(--no);border-radius:18px;padding:clamp(18px,3vw,28px)}
+.fail svg{width:58px;height:58px}
+.fail h3{font-size:clamp(20px,2.4vw,24px);color:var(--no);margin-bottom:8px}
+.fail p{margin:0 0 10px;max-width:60ch}
+.fail .finish{margin:14px 0 0}
+.pass{display:inline-block;background:var(--okbg);color:var(--ok);font-weight:700;border-radius:999px;padding:6px 14px;margin:0 0 14px!important}
+.finish{display:block;margin:8px 0 0 auto;min-height:52px;padding:0 28px;border:0;border-radius:12px;background:var(--pur);color:var(--card);font-weight:700;font-family:Montserrat,Arial,sans-serif;font-size:17px;cursor:pointer}
+.finish:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.lock,.fail{grid-template-columns:1fr}.finish{width:100%}}
+</style>
+<section class="qs wrap" id="qs" aria-live="polite">
+  <h2>Видео бўйича саволлар</h2>
+  <p class="sub" id="qsub">Ҳар бир саволга битта имконият берилади. Муваффақиятли ўтиш учун учала саволга ҳам тўғри жавоб бериш керак.</p>
+  <div class="lock" id="lock">
+    <svg viewBox="0 0 48 48" aria-hidden="true"><rect x="9" y="21" width="30" height="22" rx="5" fill="#672678"/><path d="M15 21v-6a9 9 0 0 1 18 0v6" fill="none" stroke="#a968b8" stroke-width="4"/><circle cx="24" cy="31" r="3.5" fill="#fff"/><rect x="22.5" y="32" width="3" height="6" rx="1.5" fill="#fff"/></svg>
+    <div><b>Саволлар ҳозирча ёпиқ</b><span id="lockt">Видео охиригача кўрилгандан сўнг саволлар шу ерда очилади.</span><div class="meter"><i id="meter"></i></div></div>
+  </div>
+  <div id="qlist"></div>
+</section>
+
+<style>
+.cert{background:var(--card);border:2px solid var(--lil);border-radius:22px;padding:clamp(22px,4vw,44px);position:relative;overflow:hidden;max-width:760px;margin:0 auto}
+.cert::before{content:"";position:absolute;inset:10px;border:1px dashed var(--line);border-radius:14px;pointer-events:none}
+.seal{width:78px;height:78px}
+.cert h2{font-size:clamp(26px,3.6vw,36px);line-height:1.1;margin:14px 0 10px;color:var(--pur)}
+.cert p{margin:0 0 18px;max-width:58ch}
+.facts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.facts div{background:var(--tint);border-radius:12px;padding:12px 14px}
+.facts dt{font-size:13px;color:var(--mut)}
+.facts dd{margin:2px 0 0;font-weight:700;font-family:Montserrat,Arial,sans-serif;font-size:18px;white-space:nowrap}
+.hint{color:var(--mut);font-size:14px;margin:0}
+.corg{font-size:14px;color:var(--mut);border-top:1px solid var(--line);padding-top:14px;margin-top:18px}
+@media(max-width:600px){.facts{grid-template-columns:minmax(0,1fr)}}
+.foot{border-top:1px solid var(--line);color:var(--mut);font-size:14px;padding:22px 0 30px}
+</style>
+<section class="wrap" id="done" hidden style="padding-bottom:56px"></section>
+<footer class="foot"><div class="wrap">Инновацион ривожланиш агентлиги ҳузуридаги Илмий-техник ахборот маркази · «Маърифат соати»</div></footer>
+
+<script>
+{
+const Q = [
+  {q: 'Бугунги «Маърифат соати»нинг мақсади нима?', o: ['Огоҳликни ошириш', 'Ҳуқуқий билим', 'Амалий ёндашув', 'Барчаси тўғри'], a: 3},
+  {q: 'Зўравонликнинг асосий шакллари нечта?', o: ['2 та', '4 та', '3 та', '1 та'], a: 1},
+  {q: 'Ҳимоя ордери кимларга берилади?', o: ['Ўқимишли хотин-қизларга', 'Барча хотин-қизларга', 'Тазйиқ ва зўравонликдан жабр чеккан хотин-қизларга', 'Ажрим ёқасидаги оилаларга'], a: 2},
+];
+const L = ['А', 'Б', 'В', 'Г'];
+const KEY = 'marifat-soati-v2';
+const AKEY = 'marifat-soati-admin', AHASH = 'a0beda8d0026ec44ba89153b52d0441f8a980f7a1748c4d91d6c431b24519ab8';
+let admin = false;
+try { admin = localStorage.getItem(AKEY) === AHASH; } catch (e) {}
+const $ = (s) => document.querySelector(s);
+const v = $('#vid');
+let st = {max: 0, done: false, ans: {}, cert: null};
+try { Object.assign(st, JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (e) {}
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(st)); } catch (e) {} };
+const fmt = (t) => { t = Math.max(0, Math.floor(t || 0)); return String(Math.floor(t / 60)).padStart(2, '0') + ':' + String(t % 60).padStart(2, '0'); };
+const PLAY = '<path d="M6 4l14 8-14 8z"/>', PAUSE = '<path d="M6 4h4v16H6zM14 4h4v16h-4z"/>';
+
+// ---- video: no skipping forward, rewinding allowed ----
+let lastSave = 0;
+v.addEventListener('loadedmetadata', () => { if (st.max > 1 && !st.done) v.currentTime = Math.min(st.max, v.duration - 1); ui(); });
+v.addEventListener('timeupdate', () => {
+  if (!admin && v.currentTime > st.max + 1.2) { v.currentTime = st.max; return; }
+  if (!v.seeking && v.currentTime > st.max) st.max = v.currentTime;
+  if (Date.now() - lastSave > 3000) { save(); lastSave = Date.now(); }
+  ui();
+});
+v.addEventListener('seeking', () => { if (!admin && v.currentTime > st.max + 1.2) v.currentTime = st.max; });
+v.addEventListener('ratechange', () => { if (v.playbackRate !== 1) v.playbackRate = 1; });
+v.addEventListener('ended', () => {
+  if (admin || st.max >= v.duration - 2.5) { st.max = v.duration; st.done = true; save(); unlock(true); }
+  ui();
+});
+v.addEventListener('play', ui); v.addEventListener('pause', ui);
+v.addEventListener('contextmenu', (e) => e.preventDefault());
+const toggle = () => { if (v.paused) { v.play().catch(() => {}); } else v.pause(); };
+$('#play').addEventListener('click', toggle);
+$('#big').addEventListener('click', toggle);
+v.addEventListener('click', toggle);
+$('#back').addEventListener('click', () => { v.currentTime = Math.max(0, v.currentTime - 10); });
+$('#mute').addEventListener('click', () => { v.muted = !v.muted; ui(); });
+const pl = $('#player');
+if (!document.fullscreenEnabled) $('#fs').hidden = true;
+$('#fs').addEventListener('click', () => {
+  try { (document.fullscreenElement ? document.exitFullscreen() : pl.requestFullscreen()).catch(() => {}); } catch (e) {}
+});
+const track = $('#track');
+const seekTo = (e) => {
+  if (!v.duration) return;
+  const r = track.getBoundingClientRect();
+  const t = Math.min(Math.max((e.clientX - r.left) / r.width, 0), 1) * v.duration;
+  v.currentTime = admin ? t : Math.min(t, st.max);   // viewers: only the part already watched; admin: anywhere
+};
+let drag = false;
+track.addEventListener('pointerdown', (e) => { drag = true; track.setPointerCapture(e.pointerId); seekTo(e); });
+track.addEventListener('pointermove', (e) => { if (drag) seekTo(e); });
+track.addEventListener('pointerup', () => { drag = false; });
+pl.addEventListener('keydown', (e) => {
+  if (e.key === ' ' || e.key === 'k') { e.preventDefault(); toggle(); }
+  if (e.key === 'ArrowLeft') { e.preventDefault(); v.currentTime = Math.max(0, v.currentTime - 5); }
+  if (e.key === 'ArrowRight') e.preventDefault();
+});
+
+function ui() {
+  const d = v.duration || 0;
+  $('#pi').innerHTML = v.paused ? PLAY : PAUSE;
+  $('#play').setAttribute('aria-label', v.paused ? 'Ижро этиш' : 'Пауза');
+  $('#big').hidden = !v.paused || v.ended;
+  $('#mi').style.opacity = v.muted ? .45 : 1;
+  $('#seen').style.width = d ? (st.max / d * 100) + '%' : '0';
+  $('#now').style.width = d ? (v.currentTime / d * 100) + '%' : '0';
+  $('#time').textContent = fmt(v.currentTime) + ' / ' + fmt(d);
+  if (!st.done && d) {
+    const p = Math.min(99, Math.floor(st.max / d * 100));
+    $('#meter').style.width = p + '%';
+    $('#lockt').textContent = 'Видео охиригача кўрилгандан сўнг саволлар шу ерда очилади. Кўрилди: ' + p + '%.';
+  }
+}
+
+// ---- questions: one at a time, one try each; pass only with all answers right ----
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'}[c]));
+const right = () => Q.filter((x, i) => st.ans[i] === x.a).length;
+let busy = false;
+function unlock(scroll) {
+  $('#lock').hidden = true;
+  $('#qsub').textContent = 'Ҳар бир саволга битта имконият берилади. Муваффақиятли ўтиш учун учала саволга ҳам тўғри жавоб бериш керак.';
+  const n = Object.keys(st.ans).length;
+  if (n >= Q.length) { result(); } else showQ(n);
+  if (scroll) $('#qs').scrollIntoView({behavior: 'smooth'});
+}
+function showQ(i) {
+  const x = Q[i];
+  $('#qlist').innerHTML = `
+    <div class="steps">${Q.map((_, k) => `<i class="${k < i ? 'past' : k === i ? 'cur' : ''}"></i>`).join('')}<span>Савол ${i + 1} / ${Q.length}</span></div>
+    <article class="q" data-i="${i}">
+      <h3><span class="num">${i + 1}</span><span>${esc(x.q)}</span></h3>
+      <div class="opts">${x.o.map((o, j) => `<button class="opt" id="q${i}o${j}" data-j="${j}"><span class="l">${L[j]}</span><span>${esc(o)}</span></button>`).join('')}</div>
+      <p class="fb" hidden></p>
+    </article>`;
+  busy = false;
+}
+$('#qlist').addEventListener('click', (e) => {
+  const b = e.target.closest('.opt'); if (!b || b.disabled || busy) return;
+  const i = +b.closest('.q').dataset.i; if (st.ans[i] !== undefined) return;
+  busy = true;
+  const j = +b.dataset.j, ok = j === Q[i].a;
+  st.ans[i] = j; save();
+  b.closest('.q').querySelectorAll('.opt').forEach((x) => { x.disabled = true; });
+  b.classList.add(ok ? 'ok' : 'no');
+  const fb = b.closest('.q').querySelector('.fb'); fb.hidden = false;
+  fb.className = 'fb ' + (ok ? 'ok' : 'no');
+  fb.textContent = ok ? 'Тўғри!' : 'Нотўғри.';
+  setTimeout(() => { if (i + 1 < Q.length) showQ(i + 1); else result(); $('#qs').scrollIntoView({behavior: 'smooth'}); }, 1300);
+});
+function result() {
+  if (right() === Q.length) { finish(); return; }
+  const r = right();
+  $('#qlist').innerHTML = `
+    <div class="fail">
+      <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="var(--nobg)" stroke="var(--no)" stroke-width="3"/><path d="M32 17v20" stroke="var(--no)" stroke-width="6" stroke-linecap="round"/><circle cx="32" cy="47" r="4" fill="var(--no)"/></svg>
+      <div>
+        <h3>Сиз синовдан ўта олмадингиз</h3>
+        <p>${Q.length} та саволдан ${r} тасига тўғри жавоб бердингиз. Муваффақиятли ўтиш учун учала саволга ҳам тўғри жавоб бериш керак.</p>
+        <p>Видеони бошидан охиригача қайта кўриб, саволларга яна жавоб беринг.</p>
+        <button class="finish" id="retry">Видеони қайта кўриш</button>
+      </div>
+    </div>`;
+  $('#retry').addEventListener('click', retry);
+}
+function retry() {
+  st.max = 0; st.done = false; st.ans = {}; st.attempt = (st.attempt || 1) + 1; save();
+  $('#qlist').innerHTML = '';
+  $('#lock').hidden = false;
+  $('#qsub').textContent = 'Ҳар бир саволга битта имконият берилади. Муваффақиятли ўтиш учун учала саволга ҳам тўғри жавоб бериш керак.';
+  v.currentTime = 0; ui();
+  $('#player').scrollIntoView({behavior: 'smooth', block: 'center'});
+  v.play().catch(() => {});
+}
+
+// ---- success: thank-you certificate ----
+function finish() {
+  if (!st.cert) {
+    const abc = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', r = new Uint32Array(5);
+    crypto.getRandomValues(r);
+    const now = new Date();
+    st.cert = {id: 'МС-' + now.getFullYear() + '-' + Array.from(r, (n) => abc[n % abc.length]).join(''), t: now.getTime(), n: st.attempt || 1};
+    save();
+  }
+  $('#qlist').innerHTML = `<div class="steps">${Q.map(() => '<i class="past"></i>').join('')}<span>Барча саволларга тўғри жавоб берилди</span></div>`;
+  showCert();
+}
+function showCert() {
+  const d = new Date(st.cert.t), p = (n) => String(n).padStart(2, '0');
+  const box = $('#done');
+  box.innerHTML = `
+    <div class="cert">
+      <svg class="seal" viewBox="0 0 80 80" aria-hidden="true"><circle cx="40" cy="40" r="38" fill="#672678"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c992da" stroke-width="2" stroke-dasharray="4 4"/><path d="M26 41l9 9 19-20" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <h2>Иштирокингиз учун раҳмат!</h2>
+      <p class="pass">Сиз синовдан муваффақиятли ўтдингиз</p>
+      <p>Сиз «Хотин-қизларга нисбатан зўравонликка қарши бирлашайлик: жабрланувчилар учун адолат ва ҳимояни, зўравонлар учун жавобгарлик муқаррарлигини таъминлайлик!» мавзусидаги маърифат соатида иштирок этдингиз: видеони тўлиқ кўриб, барча саволларга тўғри жавоб бердингиз.</p>
+      <dl class="facts">
+        <div><dt>Сана</dt><dd>${p(d.getDate())}.${p(d.getMonth() + 1)}.${d.getFullYear()}</dd></div>
+        <div><dt>Вақт</dt><dd>${p(d.getHours())}:${p(d.getMinutes())}</dd></div>
+        <div><dt>Иштирок рақами</dt><dd>${esc(st.cert.id)}</dd></div>
+      </dl>
+      <p class="hint">Ушбу ойнанинг скриншотини олиб сақланг. У иштирокингиз тасдиғи бўлиб хизмат қилади.</p>
+      <div class="corg">Инновацион ривожланиш агентлиги ҳузуридаги Илмий-техник ахборот маркази</div>
+    </div>`;
+  box.hidden = false;
+  box.scrollIntoView({behavior: 'smooth', block: 'center'});
+}
+
+// ---- admin mode: open the page with #admin and enter the password ----
+const sha = async (s) => Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256', new TextEncoder().encode(s))), (b) => b.toString(16).padStart(2, '0')).join('');
+const adm = () => { $('#adm').hidden = !admin; };
+const askAdmin = () => { if (admin) return; $('#dlg').hidden = false; $('#aerr').hidden = true; $('#apw').value = ''; $('#apw').focus(); };
+$('#dlgf').addEventListener('submit', async (e) => {
+  e.preventDefault();
+  let h = ''; try { h = await sha($('#apw').value.trim()); } catch (er) {}
+  if (h !== AHASH) { $('#aerr').hidden = false; return; }
+  admin = true; try { localStorage.setItem(AKEY, AHASH); } catch (er) {}
+  $('#dlg').hidden = true; adm();
+});
+$('#acancel').addEventListener('click', () => { $('#dlg').hidden = true; });
+$('#aEnd').addEventListener('click', () => {
+  if (v.duration) { st.max = v.duration; v.currentTime = Math.max(0, v.duration - 0.5); }
+  st.done = true; save(); unlock(true); ui();
+});
+$('#aReset').addEventListener('click', () => {
+  st = {max: 0, done: false, ans: {}, cert: null}; save();
+  $('#qlist').innerHTML = ''; $('#done').hidden = true; $('#lock').hidden = false; v.currentTime = 0; ui();
+});
+$('#aOut').addEventListener('click', () => { admin = false; try { localStorage.removeItem(AKEY); } catch (er) {} adm(); });
+const checkHash = () => { if (location.hash === '#admin') askAdmin(); };
+window.addEventListener('hashchange', checkHash);
+checkHash(); adm();
+
+ui();
+if (st.done) unlock(false);
+}
+</script>
+</body>
+</html>
